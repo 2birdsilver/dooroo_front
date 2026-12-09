@@ -10,6 +10,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../../../app/components/ui/dropdown-menu";
+import { Space } from "../types/space";
+import { spaceApi } from "../api/spaceApi";
 
 type Tab = "home" | "diary" | "guestbook";
 
@@ -140,8 +142,8 @@ const SpacePage = () => {
   const mySpaceId = localStorage.getItem("spaceId");
   const numericSpaceId = Number(spaceId || mySpaceId || 0);
   const isOwner = numericSpaceId == Number(mySpaceId);
-
   const { user, logout } = useAuth();
+
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -149,6 +151,24 @@ const SpacePage = () => {
     logout();
     navigate("/");
   };
+
+  /*스페이스 */
+  const [space, setSpace] = useState<Space | null>(null);
+
+  useEffect(() => {
+    const fetchSpace = async () => {
+      try {
+        const data = await spaceApi.getSpaceById(
+          spaceId ? parseInt(spaceId) : 0,
+        );
+        setSpace(data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchSpace();
+  }, [spaceId]);
 
   const [activeTab, setActiveTab] = useState<Tab>("home");
   const [guestbook, setGuestbook] = useState(INITIAL_GUESTBOOK);
@@ -228,7 +248,7 @@ const SpacePage = () => {
           className="text-xl font-GriunCocochoitoon cursor-pointer hover:text-[#b87a52] transition-colors inline-block"
           onClick={() => navigate(`/space/${spaceId}`)} // 👈 route에서 정의한 경로로 수정해 주세요!
         >
-          {user?.nickname}님의 스페이스
+          {space ? space.spaceName : "스페이스"}
         </h2>
         {useAuth().isAuthenticated ? (
           <DropdownMenu>
