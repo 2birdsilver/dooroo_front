@@ -394,7 +394,7 @@ const SpacePage = () => {
 
             {/* Content panel */}
             <div
-              className="bg-card border border-border rounded-b-2xl rounded-tr-2xl p-4 md:p-6 shadow-sm"
+              className={activeTab === "diary" ? "p-0 md:p-4" : "bg-card border border-border rounded-b-2xl rounded-tr-2xl p-4 md:p-6 shadow-sm"}
               style={{ position: "relative", zIndex: 5 }}
             >
               {/* ══ HOME ══ */}
